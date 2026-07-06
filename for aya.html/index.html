@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Aya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!--
+=====================================================================
+  HOW TO CUSTOMIZE  (read before publishing)
+=====================================================================
+  Search for "EDIT ME" in index.html and script.js.
+    - Your name              -> index.html, letter signature + nav
+    - The letter text        -> index.html, #letter section
+    - The polaroid memories  -> script.js, `memories` array
+    - Quiz questions         -> script.js, `quizQuestions` array
+    - Memory-match icons     -> script.js, `cardEmojis` array
+    - Start date / counter   -> script.js, `startDate`
+
+  HOW TO PUBLISH ON GITHUB PAGES
+  1. Create a repo (e.g. "for-aya").
+  2. Upload all three files: index.html, style.css, script.js
+     (same folder, keep the exact names).
+  3. Settings -> Pages -> Branch: main, folder: / (root) -> Save.
+  4. Your link: https://yourusername.github.io/for-aya/
+     Test it on your own phone first, then send it to her.
+=====================================================================
+-->
+</head>
+<body>
+
+<canvas id="petals-canvas"></canvas>
+
+<!-- ================= NAV ================= -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand script">Aya</a>
+  <div class="nav-links sans">
+    <a href="#letter">Letter</a>
+    <a href="#memories">Memories</a>
+    <a href="#games">Games</a>
+    <a href="#closing">Us</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="content">
+    <div class="eyebrow sans">a little something for</div>
+    <h1 class="script">Aya</h1>
+    <p class="sub sans">a letter, a few memories, and a couple of games — all yours.</p>
+
+    <button id="seal-btn" aria-label="break the seal">
+      <span class="seal-ring"></span>
+      <span class="seal-letter script">A</span>
+    </button>
+    <p class="seal-hint sans">tap the seal</p>
+  </div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section id="letter">
+  <div class="paper-card">
+    <div class="paper-fold"></div>
+    <div class="eyebrow sans">before anything else</div>
+    <!-- EDIT ME: write your real letter here -->
+  <p>Aya,Ana makan9drch n3aber bzf ms kanbghi nfaje2 hhhhh wakha chi haja li 3adiya ms lmohim kat3ni liya bzf . </p>
+    <p>ahsan haja hiya anaho dkhalt l ometv dik lila o tla9it ana wyaaak o b9ina kandwiw , kifch tjma3na ghir sodfa o b9ina kandwiw.</p>
+    <p>lmoohim blama ntawel flhadra ana welit kanbghik bzf o ikhlik lili , habti chufi chno kayn ltaht rah kayn 2 dyal l games </p>
+    <div class="signature script">— Hamza</div>
+    <div class="mini-seal"></div>
+  </div>
+</section>
+
+<!-- ================= MEMORIES (polaroids) ================= -->
+<section id="memories">
+  <div class="eyebrow sans">a few polaroids</div>
+  <h2 class="script">little moments</h2>
+  <p class="hint sans">tap one to flip it over</p>
+
+  <div class="polaroid-grid" id="polaroid-grid"></div>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section id="games">
+  <div class="eyebrow sans">just for fun</div>
+  <h2 class="script">a couple of games</h2>
+
+  <div class="game-tabs sans">
+    <button class="game-tab active" data-game="match">Memory Match</button>
+    <button class="game-tab" data-game="quiz">Us Quiz</button>
+  </div>
+
+  <!-- ---- Memory Match Game ---- -->
+  <div class="game-panel active" id="game-match">
+    <div class="game-meta sans">
+      <span>Moves: <b id="match-moves">0</b></span>
+      <span>Time: <b id="match-time">0:00</b></span>
+      <button id="match-restart" class="mini-btn">Restart</button>
+    </div>
+    <div id="match-grid"></div>
+    <div id="match-win" class="game-win sans" hidden>
+      <p class="script win-text">You found every pair, Aya</p>
+      <button class="mini-btn" id="match-play-again">Play again</button>
+    </div>
+  </div>
+
+  <!-- ---- Us Quiz Game ---- -->
+  <div class="game-panel" id="game-quiz">
+    <div class="quiz-progress sans">Question <span id="quiz-current">1</span> / <span id="quiz-total">5</span></div>
+    <div id="quiz-body">
+      <p id="quiz-question" class="script quiz-question"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+    </div>
+    <div id="quiz-result" class="game-win sans" hidden>
+      <p class="script win-text" id="quiz-score-text"></p>
+      <p class="sans" id="quiz-score-note"></p>
+      <button class="mini-btn" id="quiz-restart">Try again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section id="closing">
+  <div class="content">
+    <div class="pressed-leaf"></div>
+    <div class="eyebrow sans">and so</div>
+    <h2 class="script">however far, it's you</h2>
+    <!-- EDIT ME: this is an original verse, not a copied song — make it yours -->
+    <p class="closing-verse serif">However far the road may bend,<br>however long the nights may stretch,<br>I keep finding my way back to you.</p>
+    <button id="love-btn" class="sans">muaah 3lik</button>
+  </div>
+</section>
+
+<footer class="sans">made with care, for Aya only</footer>
+
+<!-- ================= MEMORY MODAL ================= -->
+<div id="modal-backdrop">
+  <div id="modal-card">
+    <button id="modal-close">✕</button>
+    <span class="tag sans" id="modal-tag">memory</span>
+    <p id="modal-text"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
